@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Books</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <h1>My Books</h1>
+    <button id="darkModeToggle" class="icon-btn">🌓</button>
+  </header>
+
+  <!-- Search Bar -->
+  <section class="search-section">
+    <input 
+      type="text" 
+      id="searchInput" 
+      placeholder="Search by title or author..." 
+      autocomplete="off"
+    />
+  </section>
+
+  <!-- Year Selector -->
+  <section class="year-filter">
+    <select id="yearSelect">
+      <!-- Dynamically filled by JS -->
+    </select>
+  </section>
+
+  <!-- Book List -->
+  <main id="bookList" class="book-list">
+    <!-- Book cards get injected here -->
+  </main>
+
+  <!-- Floating Add Button -->
+  <button id="addBookBtn" class="fab">+</button>
+
+  <!-- Add/Edit Book Modal -->
+  <div id="bookModal" class="modal hidden">
+    <div class="modal-content">
+
+      <h2 id="modalTitle">Add Book</h2>
+
+      <label>Title</label>
+      <input type="text" id="bookTitle">
+
+      <label>Author</label>
+      <input type="text" id="bookAuthor">
+
+      <label>Month Read</label>
+      <select id="bookMonth">
+        <option value="">Select month</option>
+        <option value="1">January</option><option value="2">February</option>
+        <option value="3">March</option><option value="4">April</option>
+        <option value="5">May</option><option value="6">June</option>
+        <option value="7">July</option><option value="8">August</option>
+        <option value="9">September</option><option value="10">October</option>
+        <option value="11">November</option><option value="12">December</option>
+      </select>
+
+      <label>Rating (optional)</label>
+      <select id="bookRating">
+        <option value="">No rating</option>
+        <option value="1">1 ★</option>
+        <option value="2">2 ★★</option>
+        <option value="3">3 ★★★</option>
+        <option value="4">4 ★★★★</option>
+        <option value="5">5 ★★★★★</option>
+      </select>
+
+      <label>Notes (optional)</label>
+      <textarea id="bookNotes" rows="4"></textarea>
+
+      <div class="modal-actions">
+        <button id="saveBookBtn" class="primary-btn">Save</button>
+        <button id="cancelModalBtn" class="secondary-btn">Cancel</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Delete This Book?</h3>
+      <p>This action cannot be undone.</p>
+
+      <div class="modal-actions">
+        <button id="confirmDeleteBtn" class="danger-btn">Delete</button>
+        <button id="cancelDeleteBtn" class="secondary-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
